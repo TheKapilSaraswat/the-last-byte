@@ -57,7 +57,12 @@ function prepareRouteHtml(source) {
     /<script>\s*\(function \(\) \{[\s\S]*?\}\)\(\);\s*<\/script>/i,
     '',
   )
-  return withoutRedirect.replace('</head>', `    <base href="/" />\n  </head>`)
+  // Inject the root base URL immediately after <head> so every relative URL
+  // (favicon, apple-touch-icon, bundled JS/CSS) resolves against the site root
+  // rather than the current route directory. GitHub Pages serves routes like
+  // /privacy/ with a trailing slash, so asset tags placed before <base> would
+  // otherwise 404 at /privacy/assets/… .
+  return withoutRedirect.replace(/<head([^>]*)>/i, `<head$1>\n    <base href="/" />`)
 }
 
 function writeRoute(route, transform) {

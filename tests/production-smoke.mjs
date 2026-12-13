@@ -60,6 +60,49 @@ assert.ok(!adminHtml.includes('application/ld+json'), 'admin page still has home
 assert.ok(adminHtml.includes('<base href="/" />'), 'admin page has no absolute asset base')
 assert.ok(!adminHtml.includes("path.replace(/\\/+$/, '')"), 'admin page still redirects trailing slash')
 
+// Route pages are served from GitHub Pages as /privacy/ and /admin/ (trailing
+// slash). Their relative asset URLs must therefore resolve against the site
+// root, which requires <base href="/"> to appear BEFORE the first asset tag.
+// Otherwise /privacy/assets/… and /admin/assets/… 404 and the SPA never mounts.
+function assertRootBaseBeforeAssets(source, route, label) {
+  const baseMatch = source.match(/<base\s+href="([^"]*)"\s*\/?>/i)
+  assert.ok(baseMatch, `${label}: missing <base> tag`)
+  assert.equal(baseMatch[1], '/', `${label}: <base> href should be "/"`)
+
+  const firstAsset = source.match(/(?:src|href)="([^"]*assets\/[^"]+)"/i)
+  assert.ok(firstAsset, `${label}: no bundled asset reference found`)
+
+  const baseIndex = source.indexOf(baseMatch[0])
+  const assetIndex = source.indexOf(firstAsset[1])
+  assert.ok(
+    baseIndex !== -1 && assetIndex !== -1,
+    `${label}: could not locate <base> and asset offsets`,
+  )
+  assert.ok(
+    baseIndex < assetIndex,
+    `${label}: <base> must appear before the first asset reference (base@${baseIndex}, asset@${assetIndex})`,
+  )
+
+  // Resolve the first asset the way a browser would with the route served at a
+  // trailing slash, using the page's <base> element.
+  const documentUrl = `${siteUrl}/${route}/`
+  const baseUrl = new URL(baseMatch[1], documentUrl)
+  const resolved = new URL(firstAsset[1], baseUrl).href
+  const expected = `${siteUrl}/${firstAsset[1].replace(/^\.\//, '')}`
+  assert.equal(
+    resolved,
+    expected,
+    `${label}: asset should resolve from the site root (got ${resolved}, expected ${expected})`,
+  )
+  assert.ok(
+    !resolved.includes(`/${route}/assets/`),
+    `${label}: asset resolves under /${route}/ and would 404 on GitHub Pages: ${resolved}`,
+  )
+}
+
+assertRootBaseBeforeAssets(privacyHtml, 'privacy', 'privacy/index.html')
+assertRootBaseBeforeAssets(adminHtml, 'admin', 'admin/index.html')
+
 if (siteUrl !== 'https://thelastbyte.in') {
   for (const file of [
     'index.html',
