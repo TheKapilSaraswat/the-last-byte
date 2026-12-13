@@ -26,7 +26,7 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => 
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-16">
+    <div className="theme-dark relative flex min-h-screen items-center justify-center overflow-hidden bg-obsidian px-5 py-16">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 opacity-30" />
         <div

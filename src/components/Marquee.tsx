@@ -23,7 +23,7 @@ export function Marquee({ items }: MarqueeProps) {
             >
               {item}
             </span>
-            <span style={{ color: 'var(--c-lime)' }}>✳</span>
+            <span style={{ color: 'var(--c-accent-text)' }}>✳</span>
           </span>
         ))}
       </div>

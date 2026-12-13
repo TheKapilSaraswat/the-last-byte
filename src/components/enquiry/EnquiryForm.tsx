@@ -378,8 +378,8 @@ export function EnquiryForm({
           tabIndex={-1}
           className="mb-6 border p-4 text-sm"
           style={{
-            borderColor: 'rgba(255,107,107,0.5)',
-            background: 'rgba(255,107,107,0.06)',
+            borderColor: 'var(--c-danger-line)',
+            background: 'var(--c-danger-soft)',
             borderRadius: 'var(--radius)',
             color: 'var(--c-ink)',
           }}
@@ -391,7 +391,7 @@ export function EnquiryForm({
                 <a
                   href={`#${fieldId(key)}`}
                   className="link-underline"
-                  style={{ color: '#ff8b8b' }}
+                  style={{ color: 'var(--c-danger)' }}
                 >
                   {message}
                 </a>
@@ -574,8 +574,8 @@ export function EnquiryForm({
           className="mt-5 border p-4 text-sm"
           style={{
             borderColor:
-              notice.kind === 'error' ? 'rgba(255,107,107,0.5)' : 'var(--c-lime-24)',
-            background: notice.kind === 'error' ? 'rgba(255,107,107,0.06)' : 'var(--c-lime-08)',
+              notice.kind === 'error' ? 'var(--c-danger-line)' : 'var(--c-lime-24)',
+            background: notice.kind === 'error' ? 'var(--c-danger-soft)' : 'var(--c-lime-08)',
             borderRadius: 'var(--radius)',
             color: 'var(--c-ink)',
           }}
@@ -586,7 +586,7 @@ export function EnquiryForm({
             <div className="mt-3">
               <pre
                 className="mono max-h-44 overflow-auto whitespace-pre-wrap p-3 text-xs"
-                style={{ background: 'var(--c-obsidian)', border: '1px solid var(--c-line)' }}
+                style={{ background: 'var(--c-surface-2)', border: '1px solid var(--c-line)' }}
               >
                 {buildMessage(form)}
               </pre>
@@ -652,7 +652,7 @@ function Field({ id, label, required, helper, error, children }: FieldProps) {
       <label className="field-label" htmlFor={id}>
         {label}
         {required && (
-          <span aria-hidden="true" style={{ color: 'var(--c-lime)' }}>
+          <span aria-hidden="true" style={{ color: 'var(--c-accent-text)' }}>
             {' '}
             *
           </span>
@@ -660,7 +660,7 @@ function Field({ id, label, required, helper, error, children }: FieldProps) {
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs" style={{ color: '#ff8b8b' }}>
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs" style={{ color: 'var(--c-danger)' }}>
           {error}
         </p>
       ) : helper ? (

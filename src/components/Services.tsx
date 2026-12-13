@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { useInView } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
 import { services, type Service, type ServicePlan } from '../data/services'
 import { serviceArt, type ServiceArtKey } from './ServiceArt'
 import { Reveal } from './ui/Reveal'
@@ -32,14 +32,11 @@ function PriceLabel({
   plan: ServicePlan
   serviceId: string
   pricing?: Map<string, PublishedPlan>
-  /** Render the price as a compact pill when there is no live discount. */
   pill?: boolean
   className?: string
 }) {
   const live = pricing?.get(planLookupKey(serviceId, plan.planKey))
 
-  // Only the server can say a discount is live. When it is, show the original
-  // struck through beside the discounted price; otherwise show the static price.
   const percent = live?.discount?.active ? live.discount.percent : null
   const discounted =
     percent !== null &&
@@ -51,32 +48,24 @@ function PriceLabel({
   const content = (
     <>
       {plan.pricePrefix && (
-        <span className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-          {plan.pricePrefix}{' '}
-        </span>
+        <span className="mono text-2xs uppercase text-muted">{plan.pricePrefix} </span>
       )}
       {discounted ? (
         <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-          <s className="mono" style={{ color: 'var(--c-muted)' }}>
-            {formatPaise(discounted.base)}
-          </s>
-          <span className="mono" style={{ color: 'var(--c-lime)' }}>
+          <s className="mono text-muted">{formatPaise(discounted.base)}</s>
+          <span className="mono" style={{ color: 'var(--c-accent-text)' }}>
             {formatPaise(discounted.final)}
           </span>
           <span className="tag tag-lime">{discounted.percent}% off</span>
         </span>
       ) : (
-        <span className="mono">{plan.price}</span>
+        <span className="mono font-medium">{plan.price}</span>
       )}
     </>
   )
 
-  // Only wrap in the compact lime pill when nothing is discounted; a live
-  // discount renders its own richer block instead.
   if (pill && !discounted) {
-    return (
-      <span className={cn(className, 'tag tag-lime whitespace-nowrap')}>{content}</span>
-    )
+    return <span className={cn(className, 'tag tag-lime whitespace-nowrap')}>{content}</span>
   }
 
   return <span className={className}>{content}</span>
@@ -85,17 +74,16 @@ function PriceLabel({
 function PlanFeatures({ plan }: { plan: ServicePlan }) {
   return (
     <div>
-      <p className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-        {plan.listLabel}
-      </p>
+      <p className="mono text-2xs uppercase text-muted">{plan.listLabel}</p>
       <ul className="mt-3 space-y-2">
         {plan.features.map((item) => (
-          <li
-            key={item}
-            className="flex items-start gap-3 text-sm"
-            style={{ color: 'var(--c-ink-2)' }}
-          >
-            <span className="mt-[7px] h-1.5 w-1.5 shrink-0" style={{ background: 'var(--c-lime)' }} />
+          <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-ink2">
+            <CheckCircle2
+              size={14}
+              className="mt-[3px] shrink-0"
+              style={{ color: 'var(--c-accent-text)' }}
+              aria-hidden="true"
+            />
             {item}
           </li>
         ))}
@@ -106,16 +94,16 @@ function PlanFeatures({ plan }: { plan: ServicePlan }) {
 
 function ExclusionNote({ text }: { text: string }) {
   return (
-    <p className="text-xs leading-relaxed" style={{ color: 'var(--c-muted)' }}>
-      <span className="mono text-2xs uppercase" style={{ color: 'var(--c-ink-2)' }}>
-        Not included —{' '}
-      </span>
-      {text}
-    </p>
+    <details className="group/details text-xs">
+      <summary className="cursor-pointer list-none text-muted transition-colors duration-300 hover:text-ink">
+        <span className="mono text-2xs uppercase text-ink2">Not included · </span>
+        What depends on the package
+      </summary>
+      <p className="mt-2 max-w-xl leading-relaxed text-muted">{text}</p>
+    </details>
   )
 }
 
-/** Featured card for Business Websites, presenting the two options side by side. */
 function WebsiteCard({
   service,
   pricing,
@@ -131,79 +119,89 @@ function WebsiteCard({
 
   return (
     <Reveal className="h-full">
-      <article
-        ref={cardRef}
-        className="group flex h-full flex-col border"
-        style={{ borderColor: 'var(--c-line)', background: 'var(--c-surface)' }}
-      >
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-3">
-                <Icon size={18} style={{ color: 'var(--c-lime)' }} aria-hidden="true" />
-                <span className="mono text-xs" style={{ color: 'var(--c-muted)' }}>
-                  {service.number}
-                </span>
-                <span className="tag tag-lime">Two options</span>
-              </div>
-              <h3 className="mt-5 text-2xl transition-colors duration-300 group-hover:text-lime sm:text-3xl">
-                {service.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--c-ink-2)' }}>
-                {service.summary}
-              </p>
+      <article ref={cardRef} className="card card-interactive group overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="p-6 sm:p-9 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-2xl"
+                style={{ background: 'var(--c-lime)', color: 'var(--c-obsidian)' }}
+              >
+                <Icon size={19} aria-hidden="true" />
+              </span>
+              <span className="mono text-xs text-muted">{service.number}</span>
+              <span className="tag tag-lime">Two options</span>
             </div>
-            <div className="hidden w-56 shrink-0 lg:block">
+
+            <h3 className="mt-5 text-2xl transition-colors duration-300 group-hover:text-lime-deep sm:text-3xl">
+              {service.title}
+            </h3>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink2">{service.summary}</p>
+
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {service.plans.map((plan) => (
+                <div
+                  key={plan.name}
+                  className="rounded-2xl border border-line p-5"
+                  style={{ background: 'var(--c-surface-2)' }}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h4 className="text-lg transition-colors duration-300 group-hover:text-lime-deep">
+                      {plan.name}
+                    </h4>
+                  </div>
+                  <PriceLabel
+                    plan={plan}
+                    serviceId={service.id}
+                    pricing={pricing}
+                    className="mt-1 block text-sm"
+                  />
+                  <div className="mt-4">
+                    <PlanFeatures plan={plan} />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <ExclusionNote text={service.excludes} />
+              <button
+                type="button"
+                onClick={() => {
+                  track('cta_click', { service: service.id })
+                  openEnquiry({ service: service.title })
+                }}
+                className="btn btn-primary shrink-0"
+              >
+                Get a free quote
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="theme-dark relative overflow-hidden border-t border-line bg-obsidian lg:col-span-5 lg:border-l lg:border-t-0">
+            <div className="bg-grid absolute inset-0 opacity-30" aria-hidden="true" />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(60% 60% at 60% 20%, rgba(198,255,94,0.14) 0%, transparent 70%)',
+              }}
+              aria-hidden="true"
+            />
+            <div className="relative flex h-full min-h-[260px] items-center justify-center p-8 sm:p-10">
               <Art />
             </div>
+            <span className="mono absolute bottom-5 left-6 text-2xs uppercase tracking-[0.2em] text-muted">
+              Built for real enquiries
+            </span>
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 border-t sm:grid-cols-2" style={{ borderColor: 'var(--c-line)' }}>
-          {service.plans.map((plan) => (
-            <div
-              key={plan.name}
-              className="border-t p-6 first:border-t-0 sm:border-t-0 sm:p-7 sm:odd:border-r"
-              style={{ borderColor: 'var(--c-line)' }}
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h4 className="text-lg transition-colors duration-300 group-hover:text-lime">
-                  {plan.name}
-                </h4>
-                <PriceLabel plan={plan} serviceId={service.id} pricing={pricing} className="text-sm" />
-              </div>
-              <div className="mt-5">
-                <PlanFeatures plan={plan} />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div
-          className="flex flex-col gap-5 border-t p-6 sm:flex-row sm:items-end sm:justify-between sm:p-7"
-          style={{ borderColor: 'var(--c-line)' }}
-        >
-          <div className="max-w-2xl">
-            <ExclusionNote text={service.excludes} />
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              track('cta_click', { service: service.id })
-              openEnquiry({ service: service.title })
-            }}
-            className="btn btn-primary shrink-0"
-          >
-            Get a Free Quote
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
         </div>
       </article>
     </Reveal>
   )
 }
 
-/** Compact card for single-option services. */
 function ServiceCard({
   service,
   index,
@@ -221,52 +219,49 @@ function ServiceCard({
   useServiceView(service.id, cardRef)
 
   return (
-    <Reveal delay={(index % 3) * 0.08} className="h-full">
-      <article
-        ref={cardRef}
-        className="group flex h-full flex-col border"
-        style={{ borderColor: 'var(--c-line)', background: 'var(--c-surface)' }}
-      >
-        <div className="overflow-hidden border-b" style={{ borderColor: 'var(--c-line)' }}>
-          <Art />
+    <Reveal delay={(index % 3) * 0.07} className="h-full">
+      <article ref={cardRef} className="card card-interactive group flex h-full flex-col overflow-hidden">
+        <div className="theme-dark relative overflow-hidden border-b border-line bg-obsidian">
+          <div className="bg-dots absolute inset-0 opacity-40" aria-hidden="true" />
+          <div className="relative h-40">
+            <Art />
+          </div>
         </div>
 
         <div className="flex flex-1 flex-col p-6 sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Icon size={18} style={{ color: 'var(--c-lime)' }} aria-hidden="true" />
-              <span className="mono text-xs" style={{ color: 'var(--c-muted)' }}>
-                {service.number}
+              <span
+                className="flex h-9 w-9 items-center justify-center rounded-xl"
+                style={{ background: 'var(--c-lime)', color: 'var(--c-obsidian)' }}
+              >
+                <Icon size={17} aria-hidden="true" />
               </span>
+              <span className="mono text-xs text-muted">{service.number}</span>
             </div>
-            <div className="flex justify-end">
-              <PriceLabel plan={plan} serviceId={service.id} pricing={pricing} pill />
-            </div>
+            <PriceLabel plan={plan} serviceId={service.id} pricing={pricing} pill />
           </div>
 
-          <h3 className="mt-5 text-xl transition-colors duration-300 group-hover:text-lime sm:text-2xl">
+          <h3 className="mt-5 text-xl transition-colors duration-300 group-hover:text-lime-deep sm:text-2xl">
             {service.title}
           </h3>
+          <p className="mt-3 text-sm leading-relaxed text-ink2">{service.summary}</p>
 
-          <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--c-ink-2)' }}>
-            {service.summary}
-          </p>
-
-          <div className="mt-6">
+          <div className="mt-5">
             <PlanFeatures plan={plan} />
           </div>
 
-          <div className="mt-6">
+          <div className="mt-5">
             <ExclusionNote text={service.excludes} />
           </div>
 
-          <div className="mt-auto pt-7">
+          <div className="mt-auto pt-6">
             <button
               type="button"
               onClick={() => openEnquiry({ service: service.title })}
               className="btn btn-outline w-full"
             >
-              Get a Free Quote
+              Get a free quote
               <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </div>
@@ -283,27 +278,25 @@ export function Services() {
   return (
     <section id="services" className="section relative">
       <div className="shell">
-        <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-3">
+        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <span className="mono text-2xs" style={{ color: 'var(--c-lime)' }}>
-                02
+              <span className="mono text-2xs" style={{ color: 'var(--c-accent-text)' }}>
+                03
               </span>
-              <span className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-                Services &amp; Pricing
-              </span>
+              <span className="mono text-2xs uppercase text-muted">Services &amp; pricing</span>
             </div>
           </div>
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-8">
             <Reveal>
-              <h2 className="text-[clamp(1.9rem,4.6vw,3.4rem)] leading-[1.02]">
-                Simple, clear pricing.
+              <h2 className="text-[clamp(2rem,4.8vw,3.6rem)] leading-[1.02]">
+                Clear help, <span className="accent-serif text-lime-deep">clear prices.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-5 max-w-2xl" style={{ color: 'var(--c-ink-2)' }}>
-                Four ways we can help, with honest starting prices. Every project starts with a free
-                quote and a clear plan.
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink2 sm:text-lg">
+                Four simple ways we help local businesses. Every project starts with a free quote
+                and a written plan — so you always know what you are paying for.
               </p>
             </Reveal>
           </div>
@@ -320,18 +313,26 @@ export function Services() {
 
         <Reveal delay={0.08}>
           <div
-            className="mt-8 border p-5 sm:p-6"
-            style={{ borderColor: 'var(--c-line)', background: 'var(--c-surface-2)' }}
+            className="mt-8 flex flex-col gap-4 rounded-[var(--radius-lg)] border border-line p-5 sm:flex-row sm:items-start sm:p-6"
+            style={{ background: 'var(--c-surface-2)' }}
           >
-            <p className="eyebrow" style={{ color: 'var(--c-lime)' }}>
-              About pricing
-            </p>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed" style={{ color: 'var(--c-ink-2)' }}>
-              These are starting prices and a guide only — not a final quote. Your final price
-              depends on what you need. Domain, hosting and any paid third-party tools are charged
-              separately unless we agree otherwise. We&apos;ll confirm everything with you in writing
-              before any work begins.
-            </p>
+            <span
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-lime text-obsidian"
+              aria-hidden="true"
+            >
+              <Sparkles size={18} />
+            </span>
+            <div>
+              <p className="eyebrow" style={{ color: 'var(--c-accent-text)' }}>
+                About pricing
+              </p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink2">
+                These are starting prices and a guide only — not a final quote. Your final price
+                depends on what you need. Domain, hosting and any paid third-party tools are charged
+                separately unless we agree otherwise. We&apos;ll confirm everything with you in writing
+                before any work begins.
+              </p>
+            </div>
           </div>
         </Reveal>
       </div>

@@ -34,12 +34,37 @@ export function normalizeApiBaseUrl(raw: string): string {
   }
 }
 
+export function normalizeSiteUrl(raw: string): string {
+  const value = raw.trim().replace(/\/+$/, '')
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    if (
+      url.protocol !== 'https:' ||
+      url.username ||
+      url.password ||
+      url.hash ||
+      url.search ||
+      value.includes('#') ||
+      value.includes('?')
+    ) {
+      return ''
+    }
+    return value
+  } catch {
+    return ''
+  }
+}
+
+export const siteUrl =
+  normalizeSiteUrl(import.meta.env.VITE_SITE_URL ?? '') || 'https://thelastbyte.in'
+
 export const siteConfig = {
   name: 'The Last Byte',
   shortName: 'TLB',
   wordmark: 'THE LAST BYTE',
-  domain: 'https://thelastbyte.in',
-  url: 'https://thelastbyte.in/',
+  domain: siteUrl,
+  url: `${siteUrl}/`,
 
   /**
    * Base URL of the enquiry API (without a trailing slash), supplied at build

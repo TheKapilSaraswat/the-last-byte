@@ -64,7 +64,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     <AnimatePresence>
       {project && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-0 sm:p-6"
           initial={reduce ? undefined : { opacity: 0 }}
           animate={reduce ? undefined : { opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
@@ -82,7 +82,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             aria-modal="true"
             aria-labelledby="project-title"
             tabIndex={-1}
-            className="relative z-10 w-full max-w-4xl border sm:my-6"
+            className="relative z-10 my-auto w-full max-w-4xl border"
             style={{
               background: 'var(--c-surface)',
               borderColor: 'var(--c-line-strong)',
@@ -98,7 +98,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               style={{ borderColor: 'var(--c-line)' }}
             >
               <div className="flex flex-wrap items-center gap-3">
-                <span className="mono text-2xs" style={{ color: 'var(--c-lime)' }}>
+                <span className="mono text-2xs" style={{ color: 'var(--c-accent-text)' }}>
                   {project.number}
                 </span>
                 <span className="tag tag-lime">{project.status}</span>
@@ -118,7 +118,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <div className="aspect-[4/3]" style={{ border: '1px solid var(--c-line)' }}>
+                <div
+                  className="aspect-[4/3] overflow-hidden rounded-2xl border border-line theme-dark"
+                  style={{ borderColor: 'var(--c-line)' }}
+                >
                   <ProjectPreview kind={project.preview} />
                 </div>
               </div>
@@ -138,7 +141,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <ul className="mt-3 space-y-2">
                     {project.focus.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-sm" style={{ color: 'var(--c-ink-2)' }}>
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0" style={{ background: 'var(--c-lime)' }} />
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0" style={{ background: 'var(--c-accent-text)' }} />
                         {item}
                       </li>
                     ))}

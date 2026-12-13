@@ -35,7 +35,11 @@ export function ConsentBanner() {
           We use anonymous first-party analytics to see which parts of the site are useful. No
           advertising or analytics cookies and no third-party tracking scripts. Your choice is
           stored only in this browser; see our{' '}
-          <a href="/privacy" className="link-underline" style={{ color: 'var(--c-ink)' }}>
+          <a
+            href="/privacy"
+            className="link-underline -my-0.5 py-0.5"
+            style={{ color: 'var(--c-ink)' }}
+          >
             privacy policy
           </a>
           .

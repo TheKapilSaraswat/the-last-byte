@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeApiBaseUrl } from './site'
+import { normalizeApiBaseUrl, normalizeSiteUrl } from './site'
 
 describe('normalizeApiBaseUrl', () => {
   it('accepts https URLs and strips trailing slashes', () => {
@@ -32,5 +32,21 @@ describe('normalizeApiBaseUrl', () => {
 
   it('rejects credentials', () => {
     expect(normalizeApiBaseUrl('https://user:pass@api.thelastbyte.in')).toBe('')
+  })
+})
+
+describe('normalizeSiteUrl', () => {
+  it('accepts https URLs and strips trailing slashes', () => {
+    expect(normalizeSiteUrl('https://thelastbyte.in')).toBe('https://thelastbyte.in')
+    expect(normalizeSiteUrl('https://staging.example.pages.dev///')).toBe(
+      'https://staging.example.pages.dev',
+    )
+  })
+
+  it('rejects unsafe URLs', () => {
+    expect(normalizeSiteUrl('')).toBe('')
+    expect(normalizeSiteUrl('http://staging.example.pages.dev')).toBe('')
+    expect(normalizeSiteUrl('https://staging.example.pages.dev?key=value')).toBe('')
+    expect(normalizeSiteUrl('https://user:pass@staging.example.pages.dev')).toBe('')
   })
 })

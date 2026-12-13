@@ -11,9 +11,11 @@ import { useEnquiry } from './enquiry/EnquiryContext'
 
 const NAV = [
   { label: 'Services', href: '#services' },
-  { label: 'Our Work', href: '#work' },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'Our work', href: '#work' },
   { label: 'How it works', href: '#process' },
-  { label: 'Why us', href: '#about' },
+  { label: 'Why us', href: '#why' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 const SERVICES = [
@@ -30,51 +32,61 @@ export function SiteFooter() {
   const email = mailtoLink('Project enquiry — The Last Byte')
 
   return (
-    <footer className="relative border-t" style={{ borderColor: 'var(--c-line)' }}>
-      <div className="shell py-16">
+    <footer
+      className="theme-dark relative overflow-hidden border-t border-line bg-obsidian"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute -right-24 -top-24 h-80 w-80 rounded-full blur-3xl"
+        style={{ background: 'rgba(198,255,94,0.08)' }}
+      />
+      <div className="shell relative py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <a href="#top" aria-label="The Last Byte — back to top">
+            <a
+              href="#top"
+              aria-label="The Last Byte — back to top"
+              className="inline-flex items-center py-1.5"
+            >
               <Wordmark size={34} />
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed" style={{ color: 'var(--c-ink-2)' }}>
-              An independent studio helping small and medium businesses get found online and run
-              smoother — with websites, QR menus, business tools and automation.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink2">
+              An independent studio helping local businesses get found online and run smoother —
+              with websites, QR menus, business tools and automation.
             </p>
-            <p className="mono mt-6 flex items-center gap-2 text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-              <span
-                className="inline-block h-1.5 w-1.5 rounded-full"
-                style={{ background: 'var(--c-lime)' }}
-                aria-hidden="true"
-              />
+
+            <button
+              type="button"
+              onClick={() => openEnquiry()}
+              className="btn btn-primary mt-6"
+            >
+              Start a project
+            </button>
+
+            <p className="mono mt-6 flex items-center gap-2 text-2xs uppercase text-muted">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />
               {siteConfig.location.city}, {siteConfig.location.region}
             </p>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-3">
-            <h2 className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-              Navigate
-            </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+          <nav aria-label="Footer" className="lg:col-span-2">
+            <h2 className="mono text-2xs uppercase text-muted">Navigate</h2>
+            <ul className="mt-5 space-y-1 text-sm">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="link-underline" style={{ color: 'var(--c-ink-2)' }}>
+                  <a
+                    href={item.href}
+                    className="link-underline min-w-[2rem] py-1.5 text-ink2 hover:text-ink"
+                  >
                     {item.label}
                   </a>
                 </li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={() => openEnquiry()}
-                  className="link-underline"
-                  style={{ color: 'var(--c-ink-2)' }}
+                <a
+                  href="/privacy"
+                  className="link-underline py-1.5 text-ink2 hover:text-ink"
                 >
-                  Get a free quote
-                </button>
-              </li>
-              <li>
-                <a href="/privacy" className="link-underline" style={{ color: 'var(--c-ink-2)' }}>
                   Privacy
                 </a>
               </li>
@@ -82,13 +94,14 @@ export function SiteFooter() {
           </nav>
 
           <div className="lg:col-span-2">
-            <h2 className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-              Services
-            </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h2 className="mono text-2xs uppercase text-muted">Services</h2>
+            <ul className="mt-5 space-y-1 text-sm">
               {SERVICES.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="link-underline" style={{ color: 'var(--c-ink-2)' }}>
+                  <a
+                    href={item.href}
+                    className="link-underline min-w-[2rem] py-1.5 text-ink2 hover:text-ink"
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -96,19 +109,16 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
-              Contact
-            </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+          <div className="lg:col-span-3">
+            <h2 className="mono text-2xs uppercase text-muted">Contact</h2>
+            <ul className="mt-5 space-y-1 text-sm">
               {hasWhatsApp && wa ? (
                 <li>
                   <a
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-2"
-                    style={{ color: 'var(--c-ink-2)' }}
+                    className="link-underline inline-flex items-center gap-2 py-1.5 text-ink2 hover:text-ink"
                   >
                     <MessageCircle size={15} aria-hidden="true" /> WhatsApp
                   </a>
@@ -118,8 +128,7 @@ export function SiteFooter() {
                 <li>
                   <a
                     href={email}
-                    className="link-underline inline-flex items-center gap-2"
-                    style={{ color: 'var(--c-ink-2)' }}
+                    className="link-underline inline-flex items-center gap-2 py-1.5 text-ink2 hover:text-ink"
                   >
                     <Mail size={15} aria-hidden="true" /> Email
                   </a>
@@ -132,8 +141,7 @@ export function SiteFooter() {
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-2"
-                    style={{ color: 'var(--c-ink-2)' }}
+                    className="link-underline inline-flex items-center gap-2 py-1.5 text-ink2 hover:text-ink"
                   >
                     <Instagram size={15} aria-hidden="true" /> Instagram
                   </a>
@@ -145,8 +153,7 @@ export function SiteFooter() {
                     href={siteConfig.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-2"
-                    style={{ color: 'var(--c-ink-2)' }}
+                    className="link-underline inline-flex items-center gap-2 py-1.5 text-ink2 hover:text-ink"
                   >
                     <Linkedin size={15} aria-hidden="true" /> LinkedIn
                   </a>
@@ -154,34 +161,29 @@ export function SiteFooter() {
               ) : null}
 
               {!hasWhatsApp && !hasEmail && !siteConfig.social.instagram && !siteConfig.social.linkedin ? (
-                <li className="text-xs leading-relaxed" style={{ color: 'var(--c-muted)' }}>
+                <li className="text-xs leading-relaxed text-muted">
                   Public contact details are not configured yet. Update{' '}
-                  <code className="mono" style={{ color: 'var(--c-ink-2)' }}>
-                    src/config/site.ts
-                  </code>{' '}
-                  to publish email, WhatsApp or social links.
+                  <code className="mono text-ink2">src/config/site.ts</code> to publish email,
+                  WhatsApp or social links.
                 </li>
               ) : null}
             </ul>
+            <p className="mt-5 text-xs leading-relaxed text-muted">{siteConfig.responseTime}</p>
           </div>
         </div>
 
-        <div
-          className="mt-14 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:items-center sm:justify-between"
-          style={{ borderColor: 'var(--c-line)' }}
-        >
-          <p className="mono text-2xs uppercase" style={{ color: 'var(--c-muted)' }}>
+        <div className="mt-14 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="mono text-2xs uppercase text-muted">
             © {year} {siteConfig.name} · All rights reserved
           </p>
 
           <div className="flex items-center gap-5">
-            <p className="mono hidden text-2xs uppercase sm:block" style={{ color: 'var(--c-muted)' }}>
-              Precision in every pixel
+            <p className="mono hidden text-2xs uppercase text-muted sm:block">
+              Made in {siteConfig.location.city}, for businesses across India
             </p>
             <a
               href="#top"
-              className="inline-flex items-center gap-2 text-2xs uppercase transition-colors duration-300 hover:text-lime mono"
-              style={{ color: 'var(--c-ink-2)' }}
+              className="link-underline inline-flex items-center gap-2 py-2 text-2xs uppercase text-ink2 hover:text-lime mono"
             >
               Back to top
               <ArrowUp size={14} aria-hidden="true" />

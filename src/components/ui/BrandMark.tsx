@@ -16,8 +16,8 @@ export function BrandMark({
   tone = 'lime',
   title = 'The Last Byte',
 }: BrandMarkProps) {
-  const accent = tone === 'lime' ? 'var(--c-lime)' : 'var(--c-ink)'
-  const soft = tone === 'lime' ? 'var(--c-lime-soft)' : 'var(--c-ink-2)'
+  const accent = tone === 'lime' ? 'var(--c-accent-text)' : 'var(--c-ink)'
+  const soft = tone === 'lime' ? 'var(--c-accent-text)' : 'var(--c-ink-2)'
   const ghost = tone === 'lime' ? 'var(--c-ink-2)' : 'var(--c-muted)'
 
   return (
@@ -44,9 +44,9 @@ export function BrandMark({
       <rect x="15" y="16" width="6.5" height="30" fill={accent} />
       <rect x="15" y="40" width="20" height="6.5" fill={accent} />
       {/* "B"-ish pixel column */}
-      <rect x="40" y="16" width="6.5" height="6.5" fill={soft} />
+      <rect x="40" y="16" width="6.5" height="6.5" fill={soft} opacity="0.6" />
       <rect x="40" y="25.5" width="6.5" height="6.5" fill={ghost} />
-      <rect x="40" y="35" width="6.5" height="6.5" fill={soft} />
+      <rect x="40" y="35" width="6.5" height="6.5" fill={soft} opacity="0.6" />
       <rect x="40" y="44.5" width="6.5" height="6.5" fill={accent} />
       {/* Terminal cursor */}
       <rect x="49" y="44.5" width="6.5" height="6.5" fill={accent} opacity="0.55" />
@@ -72,7 +72,7 @@ export function Wordmark({ size = 34, className }: WordmarkProps) {
           lineHeight: 1,
         }}
       >
-        THE LAST <span style={{ color: 'var(--c-lime)' }}>BYTE</span>
+        THE LAST <span style={{ color: 'var(--c-accent-text)' }}>BYTE</span>
       </span>
     </span>
   )

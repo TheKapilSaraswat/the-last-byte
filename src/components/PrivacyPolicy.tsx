@@ -36,7 +36,7 @@ export function PrivacyPolicy() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--c-obsidian)' }}>
+    <div className="theme-dark min-h-screen" style={{ background: 'var(--c-obsidian)' }}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:px-4 focus:py-2"

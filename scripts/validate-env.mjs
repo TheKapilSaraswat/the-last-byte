@@ -1,4 +1,5 @@
 import { pathToFileURL } from 'node:url'
+import { normalizeSiteUrl } from './site-url.mjs'
 
 export function normalizeApiBaseUrl(raw) {
   const value = raw.trim().replace(/\/+$/, '')
@@ -29,6 +30,15 @@ function main() {
       'VITE_API_BASE_URL must be an absolute https:// URL without credentials, a query string or a hash.',
     )
     process.exit(1)
+  }
+  for (const key of ['VITE_SITE_URL', 'CF_PAGES_URL']) {
+    const siteRaw = process.env[key] ?? ''
+    if (siteRaw.trim() && !normalizeSiteUrl(siteRaw)) {
+      console.error(
+        `${key} must be an absolute https:// URL without credentials, a query string or a hash.`,
+      )
+      process.exit(1)
+    }
   }
 }
 

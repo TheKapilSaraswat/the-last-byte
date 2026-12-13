@@ -79,7 +79,7 @@ export function AdminApp() {
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="theme-dark flex min-h-screen items-center justify-center bg-obsidian">
         <Spinner label="Checking your session…" />
       </div>
     )
@@ -92,7 +92,7 @@ export function AdminApp() {
   const onUnauthorized = () => setAdmin(null)
 
   return (
-    <div className="min-h-screen">
+    <div className="theme-dark min-h-screen bg-obsidian">
       <header
         className="sticky top-0 z-40 border-b backdrop-blur"
         style={{ borderColor: 'var(--c-line)', background: 'rgba(9,11,10,0.85)' }}

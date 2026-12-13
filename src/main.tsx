@@ -4,6 +4,7 @@ import App from './App.tsx'
 import { AdminApp } from './admin/AdminApp.tsx'
 import { PrivacyPolicy } from './components/PrivacyPolicy.tsx'
 import { ConsentBanner } from './components/ConsentBanner.tsx'
+import { siteUrl } from './config/site'
 import './index.css'
 
 /**
@@ -56,11 +57,11 @@ const PRIVACY_METADATA = {
   title: 'Privacy policy — The Last Byte',
   description:
     'How The Last Byte collects, uses and retains information, including first-party analytics, and how to opt out or request deletion.',
-  canonical: 'https://thelastbyte.in/privacy',
+  canonical: `${siteUrl}/privacy`,
   ogTitle: 'Privacy policy — The Last Byte',
   ogDescription:
     'Our privacy practices for enquiry data and first-party analytics, with choices to opt out or request deletion.',
-  ogUrl: 'https://thelastbyte.in/privacy',
+  ogUrl: `${siteUrl}/privacy`,
   twitterTitle: 'Privacy policy — The Last Byte',
   twitterDescription:
     'Our privacy practices for enquiry data and first-party analytics, with choices to opt out or request deletion.',

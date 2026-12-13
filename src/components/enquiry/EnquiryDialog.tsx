@@ -62,7 +62,7 @@ export function EnquiryDialog() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-0 sm:p-6"
           initial={reduce ? undefined : { opacity: 0 }}
           animate={reduce ? undefined : { opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
@@ -80,7 +80,7 @@ export function EnquiryDialog() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="enquiry-title"
-            className="relative z-10 my-0 w-full max-w-3xl border sm:my-6"
+            className="relative z-10 my-auto w-full max-w-3xl border"
             style={{
               background: 'var(--c-surface)',
               borderColor: 'var(--c-line-strong)',
@@ -96,7 +96,7 @@ export function EnquiryDialog() {
               style={{ borderColor: 'var(--c-line)' }}
             >
               <div>
-                <p className="eyebrow mb-2" style={{ color: 'var(--c-lime)' }}>
+                <p className="eyebrow mb-2" style={{ color: 'var(--c-accent-text)' }}>
                   Start a project
                 </p>
                 <h2 id="enquiry-title" className="text-2xl sm:text-3xl">
