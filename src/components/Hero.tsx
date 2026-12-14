@@ -82,7 +82,7 @@ export function Hero() {
           >
             <span className="tag tag-lime">
               <span className="h-1.5 w-1.5 rounded-full bg-lime-deep" aria-hidden="true" />
-              For local businesses in India
+              For local businesses in Mathura &amp; beyond
             </span>
             <span className="mono text-2xs uppercase text-muted">Websites · QR menus · Simple tools</span>
           </motion.div>
@@ -164,8 +164,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.9 }}
             className="mt-6 text-xs text-muted"
           >
-            Based in {siteConfig.location.city}, working with businesses across India. No pressure,
-            no obligation.
+            Based in {siteConfig.location.city}, helping businesses here and across India. No
+            pressure, no obligation.
           </motion.p>
         </div>
 

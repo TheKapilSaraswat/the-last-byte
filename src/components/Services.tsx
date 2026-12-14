@@ -1,12 +1,13 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { useInView } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react'
 import { services, type Service, type ServicePlan } from '../data/services'
 import { serviceArt, type ServiceArtKey } from './ServiceArt'
 import { Reveal } from './ui/Reveal'
 import { useEnquiry } from './enquiry/EnquiryContext'
 import { cn } from '../lib/cn'
 import { track } from '../analytics/analytics'
+import { hasWhatsApp, whatsappLink } from '../config/site'
 import {
   formatPaise,
   planLookupKey,
@@ -92,6 +93,34 @@ function PlanFeatures({ plan }: { plan: ServicePlan }) {
   )
 }
 
+function ServiceWhatsAppLink({
+  service,
+  className = '',
+}: {
+  service: Service
+  className?: string
+}) {
+  if (!hasWhatsApp) return null
+  const wa = whatsappLink(service.whatsappMessage)
+  if (!wa) return null
+  return (
+    <a
+      href={wa}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track('cta_click', { service: service.id })}
+      className={cn(
+        'link-underline inline-flex items-center gap-2 py-2 text-sm font-semibold',
+        className,
+      )}
+      style={{ color: 'var(--c-accent-text)' }}
+    >
+      <MessageCircle size={15} aria-hidden="true" />
+      Or WhatsApp about this
+    </a>
+  )
+}
+
 function ExclusionNote({ text }: { text: string }) {
   return (
     <details className="group/details text-xs">
@@ -137,6 +166,7 @@ function WebsiteCard({
               {service.title}
             </h3>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink2">{service.summary}</p>
+            <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">{service.examples}</p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {service.plans.map((plan) => (
@@ -165,17 +195,20 @@ function WebsiteCard({
 
             <div className="mt-6 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
               <ExclusionNote text={service.excludes} />
-              <button
-                type="button"
-                onClick={() => {
-                  track('cta_click', { service: service.id })
-                  openEnquiry({ service: service.title })
-                }}
-                className="btn btn-primary shrink-0"
-              >
-                Get a free quote
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
+              <div className="flex flex-col gap-3 sm:items-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    track('cta_click', { service: service.id })
+                    openEnquiry({ service: service.title })
+                  }}
+                  className="btn btn-primary shrink-0"
+                >
+                  Get a free quote
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </button>
+                <ServiceWhatsAppLink service={service} />
+              </div>
             </div>
           </div>
 
@@ -246,6 +279,7 @@ function ServiceCard({
             {service.title}
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-ink2">{service.summary}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted">{service.examples}</p>
 
           <div className="mt-5">
             <PlanFeatures plan={plan} />
@@ -255,7 +289,7 @@ function ServiceCard({
             <ExclusionNote text={service.excludes} />
           </div>
 
-          <div className="mt-auto pt-6">
+          <div className="mt-auto space-y-3 pt-6">
             <button
               type="button"
               onClick={() => openEnquiry({ service: service.title })}
@@ -264,6 +298,7 @@ function ServiceCard({
               Get a free quote
               <ArrowUpRight size={15} aria-hidden="true" />
             </button>
+            <ServiceWhatsAppLink service={service} className="w-full justify-center" />
           </div>
         </div>
       </article>
@@ -328,9 +363,9 @@ export function Services() {
               </p>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink2">
                 These are starting prices and a guide only — not a final quote. Your final price
-                depends on what you need. Domain, hosting and any paid third-party tools are charged
-                separately unless we agree otherwise. We&apos;ll confirm everything with you in writing
-                before any work begins.
+                depends on what you need. Domain, hosting, ongoing maintenance and any paid
+                third-party tools are charged separately unless we agree otherwise. We&apos;ll confirm
+                everything with you in writing before any work begins.
               </p>
             </div>
           </div>

@@ -111,8 +111,8 @@ export const siteConfig = {
    */
   formEndpoint: '',
 
-  /** Business hours text shown in the footer (kept general, not a claim). */
-  responseTime: 'Replies usually within 1–2 business days',
+  /** Response time shown in the footer and enquiry dialogs. */
+  responseTime: 'We respond to enquiries within 24 hours.',
 } as const
 
 export type SiteConfig = typeof siteConfig

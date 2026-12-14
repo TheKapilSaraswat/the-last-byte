@@ -107,7 +107,8 @@ export function Solutions() {
             <Reveal delay={0.08}>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink2 sm:text-lg">
                 You do not need a complicated system. You need a clear online home that helps
-                customers find you and get in touch.
+                customers find you and get in touch — whether you are in Mathura or further
+                afield.
               </p>
             </Reveal>
           </div>

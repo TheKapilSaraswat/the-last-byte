@@ -51,8 +51,8 @@ export function SiteFooter() {
               <Wordmark size={34} />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink2">
-              An independent studio helping local businesses get found online and run smoother —
-              with websites, QR menus, business tools and automation.
+              An independent studio in {siteConfig.location.city} helping local businesses get
+              found online and run smoother — with websites, QR menus, business tools and automation.
             </p>
 
             <button
@@ -118,7 +118,7 @@ export function SiteFooter() {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-2 py-1.5 text-ink2 hover:text-ink"
+                    className="link-underline inline-flex min-h-[2.5rem] items-center gap-2 py-1.5 text-ink2 hover:text-ink"
                   >
                     <MessageCircle size={15} aria-hidden="true" /> WhatsApp
                   </a>

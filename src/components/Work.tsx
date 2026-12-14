@@ -94,7 +94,7 @@ export function Work() {
                         type="button"
                         onClick={() => setSelected(project)}
                         aria-label={`Open preview: ${project.title}`}
-                        className="mt-1 shrink-0 p-2 -m-2 transition-colors duration-300 hover:text-lime-deep"
+                        className="mt-1 inline-flex h-10 w-10 shrink-0 -m-2 items-center justify-center transition-colors duration-300 hover:text-lime-deep"
                       >
                         <ArrowUpRight size={20} aria-hidden="true" />
                       </button>

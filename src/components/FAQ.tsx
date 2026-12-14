@@ -31,6 +31,16 @@ const FAQS = [
       'Yes. Depending on the package, we can set up a simple way for you to update content, or you can ask us to make changes for you. We will explain the options before you choose.',
   },
   {
+    question: 'Do you provide maintenance and updates after launch?',
+    answer:
+      'We do not hide maintenance inside the starting price. After launch you can make small updates yourself where we have set up a simple way to do that, or ask us to make changes for you. Ongoing maintenance and updates are agreed separately and quoted before any work begins.',
+  },
+  {
+    question: 'Can you build a custom tool for my business?',
+    answer:
+      'Yes — custom business tools start from ₹5,999, depending on what you need. Typical examples are enquiry tracking, simple record keeping and basic reports. We listen to how you work, suggest the smallest useful version, and confirm the price in writing first.',
+  },
+  {
     question: 'Do you only work with businesses in Mathura?',
     answer:
       'We are based in Mathura but work with businesses across India. Most of the process happens over WhatsApp, phone calls and email, so distance is not a problem.',
@@ -44,6 +54,11 @@ const FAQS = [
     question: 'How do we start?',
     answer:
       'Send a short enquiry or message us on WhatsApp. Tell us what your business does and what you need. We will reply with next steps and a free quote — no pressure and no obligation.',
+  },
+  {
+    question: 'What happens after I send an enquiry?',
+    answer:
+      'We respond to enquiries within 24 hours. We suggest the simplest option with a clear price, agree the scope in writing and share a timeline before any work begins. There is no obligation to proceed.',
   },
 ]
 

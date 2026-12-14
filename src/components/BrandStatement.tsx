@@ -40,7 +40,7 @@ export function BrandStatement() {
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink2">
               No jargon. No pressure. Just practical digital tools built around the way your
-              business already runs.
+              business already runs — here in Mathura and beyond.
             </p>
           </Reveal>
 

@@ -1,15 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { MessageCircle, X } from 'lucide-react'
 import { useEnquiry } from './EnquiryContext'
 import { EnquiryForm } from './EnquiryForm'
-import { siteConfig } from '../../config/site'
+import { hasWhatsApp, siteConfig, whatsappLink } from '../../config/site'
 
 export function EnquiryDialog() {
   const { isOpen, closeEnquiry, presetService } = useEnquiry()
   const reduce = useReducedMotion()
   const panelRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<Element | null>(null)
+  const wa = whatsappLink(
+    presetService
+      ? `Hi The Last Byte — I would like to discuss ${presetService}.`
+      : 'Hi The Last Byte — I would like to discuss a project.',
+  )
 
   useEffect(() => {
     if (!isOpen) return
@@ -103,8 +108,20 @@ export function EnquiryDialog() {
                   Tell us what you&apos;re building.
                 </h2>
                 <p className="mt-2 max-w-md text-sm" style={{ color: 'var(--c-ink-2)' }}>
-                  Share a few details and we&apos;ll get back to you. {siteConfig.responseTime}.
+                  Share a few details and we&apos;ll get back to you. {siteConfig.responseTime}
                 </p>
+                {hasWhatsApp && wa && (
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline mt-3 inline-flex items-center gap-2 text-xs font-semibold"
+                    style={{ color: 'var(--c-accent-text)' }}
+                  >
+                    <MessageCircle size={13} aria-hidden="true" />
+                    Prefer WhatsApp? Message us directly
+                  </a>
+                )}
               </div>
               <button
                 type="button"

@@ -83,7 +83,7 @@ export function QrMenuDemo({ className }: { className?: string }) {
                   aria-selected={active === category}
                   onClick={() => setActive(category)}
                   className={cn(
-                    'rounded-full px-3 py-2 text-[11px] font-medium transition-colors duration-300',
+                    'inline-flex min-h-[2.5rem] items-center justify-center rounded-full px-3 py-2 text-[11px] font-medium transition-colors duration-300',
                     active === category
                       ? 'bg-lime text-obsidian'
                       : 'border border-line text-ink2 hover:border-lime-deep',

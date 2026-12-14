@@ -87,6 +87,14 @@ function buildMessage(form: FormState): string {
     .join('\n')
 }
 
+/** Short WhatsApp opener that reflects the service the visitor selected. */
+function whatsappIntentMessage(form: FormState): string {
+  if (form.service) {
+    return `Hi The Last Byte — I would like to discuss ${form.service.toLowerCase()}.`
+  }
+  return 'Hi The Last Byte — I would like to discuss a website, QR menu or simple business tool.'
+}
+
 /** Fields the backend can return validation messages for. */
 const FORM_FIELD_KEYS = [
   'name',
@@ -284,7 +292,7 @@ export function EnquiryForm({
           setForm({ ...initialForm, service: initialService ?? '' })
           setFeedback(
             'success',
-            'Thanks — your enquiry has reached us. We will reply to the contact you provided, usually within 1–2 business days.',
+            'Thanks — your enquiry has reached us. We respond to enquiries within 24 hours.',
           )
           return
         }
@@ -553,7 +561,7 @@ export function EnquiryForm({
         {hasWhatsApp && (
           <a
             className="btn btn-outline"
-            href={whatsappLink() ?? '#'}
+            href={whatsappLink(whatsappIntentMessage(form)) ?? '#'}
             target="_blank"
             rel="noopener noreferrer"
           >
