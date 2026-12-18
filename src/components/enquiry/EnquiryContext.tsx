@@ -21,6 +21,22 @@ interface EnquiryContextValue {
   closeEnquiry: () => void
 }
 
+const SERVICE_ALIASES: Record<string, string> = {
+  'Business website': 'Business Websites',
+  'Business websites': 'Business Websites',
+  'QR menu': 'QR Menus & Digital Pages',
+  'QR menus': 'QR Menus & Digital Pages',
+  'QR menus & pages': 'QR Menus & Digital Pages',
+  'Booking tool': 'Custom Business Tools',
+  'Business dashboard': 'Custom Business Tools',
+  'Simple digital tools': 'Custom Business Tools',
+}
+
+function canonicalServiceTitle(title?: string): string | undefined {
+  if (!title) return undefined
+  return services.find((service) => service.title === title)?.title ?? SERVICE_ALIASES[title]
+}
+
 const EnquiryContext = createContext<EnquiryContextValue | null>(null)
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {
@@ -28,9 +44,9 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [presetService, setPresetService] = useState<string | null>(null)
 
   const openEnquiry = useCallback((options?: EnquiryOptions) => {
-    setPresetService(options?.service ?? null)
+    setPresetService(canonicalServiceTitle(options?.service) ?? null)
     setIsOpen(true)
-    track('enquiry_open', { service: serviceIdFromTitle(options?.service) })
+    track('enquiry_open', { service: serviceIdFromTitle(canonicalServiceTitle(options?.service)) })
   }, [])
 
   const closeEnquiry = useCallback(() => setIsOpen(false), [])

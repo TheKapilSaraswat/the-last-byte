@@ -104,9 +104,9 @@ export function EnquiryDialog() {
                 <p className="eyebrow mb-2" style={{ color: 'var(--c-accent-text)' }}>
                   Start a project
                 </p>
-                <h2 id="enquiry-title" className="text-2xl sm:text-3xl">
-                  Tell us what you&apos;re building.
-                </h2>
+                 <h2 id="enquiry-title" className="text-2xl sm:text-3xl">
+                   {presetService ? `Tell us about your ${presetService.toLowerCase()}.` : 'Tell us what you&apos;re building.'}
+                 </h2>
                 <p className="mt-2 max-w-md text-sm" style={{ color: 'var(--c-ink-2)' }}>
                   Share a few details and we&apos;ll get back to you. {siteConfig.responseTime}
                 </p>
