@@ -145,6 +145,20 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const adminApi = {
+  async requestPasswordReset(email: string): Promise<void> {
+    await request('/api/admin/password/forgot', {
+      method: 'POST',
+      body: { email },
+    })
+  },
+
+  async resetPassword(token: string, password: string): Promise<void> {
+    await request('/api/admin/password/reset', {
+      method: 'POST',
+      body: { token, password },
+    })
+  },
+
   /** Describe the current session, or null when not signed in. */
   async session(): Promise<AdminSession | null> {
     const data = await request<AdminSession & { ok: boolean }>('/api/admin/session', {

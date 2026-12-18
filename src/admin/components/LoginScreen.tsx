@@ -1,23 +1,40 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, LockKeyhole } from 'lucide-react'
+import { ArrowRight, ArrowLeft, LockKeyhole } from 'lucide-react'
 import { adminApi, adminApiConfigured, errorMessage } from '../api'
 import type { AdminUser } from '../types'
 import { Button, ErrorNote, Field } from './ui'
 
 export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => void }) {
+  const resetToken = new URLSearchParams(window.location.search).get('reset')
+  const [mode, setMode] = useState<'login' | 'forgot' | 'reset'>(resetToken ? 'reset' : 'login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (loading) return
     setLoading(true)
     setError(null)
+    setNotice(null)
     try {
-      const { admin } = await adminApi.login(email.trim(), password)
-      onSignedIn(admin)
+      if (mode === 'forgot') {
+        await adminApi.requestPasswordReset(email.trim())
+        setNotice('If that account exists, a password reset email has been sent.')
+      } else if (mode === 'reset' && resetToken) {
+        await adminApi.resetPassword(password, newPassword)
+        setMode('login')
+        setPassword('')
+        setNewPassword('')
+        setNotice('Password reset successfully. You can now sign in.')
+        window.history.replaceState({}, '', '/admin')
+      } else {
+        const { admin } = await adminApi.login(email.trim(), password)
+        onSignedIn(admin)
+      }
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -63,9 +80,9 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => 
             </p>
           </div>
 
-          <h1 className="mt-5 text-3xl">Sign in.</h1>
+          <h1 className="mt-5 text-3xl">{mode === 'login' ? 'Sign in.' : mode === 'forgot' ? 'Forgot password.' : 'Set a new password.'}</h1>
           <p className="mt-2 text-sm" style={{ color: 'var(--c-ink-2)' }}>
-            The Last Byte control room. Authorised staff only.
+            {mode === 'login' ? 'The Last Byte control room. Authorised staff only.' : mode === 'forgot' ? 'Enter your admin email. A one-time code will be sent to the recovery email.' : 'Enter the one-time code and choose a new password.'}
           </p>
 
           {!adminApiConfigured() && (
@@ -75,7 +92,7 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => 
           )}
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
-            <Field label="Email">
+            {mode !== 'reset' && <Field label="Email">
               <input
                 type="email"
                 className="field-input"
@@ -85,9 +102,9 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => 
                 placeholder="you@thelastbyte.in"
                 required
               />
-            </Field>
+            </Field>}
 
-            <Field label="Password">
+            {mode !== 'reset' && <Field label="Password">
               <input
                 type="password"
                 className="field-input"
@@ -97,15 +114,28 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: (admin: AdminUser) => 
                 placeholder="••••••••"
                 required
               />
+            </Field>}
+
+            {mode === 'reset' && <>
+            <Field label="One-time code">
+              <input type="text" className="field-input" inputMode="numeric" autoComplete="one-time-code" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="6-digit code" required />
             </Field>
+            <Field label="New password">
+              <input type="password" className="field-input" autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder="At least 12 characters" required />
+            </Field></>}
 
             {error && <ErrorNote message={error} />}
+            {notice && <p className="border p-3 text-sm" style={{ borderColor: 'var(--c-lime-24)', color: 'var(--c-ink-2)' }}>{notice}</p>}
 
             <Button type="submit" loading={loading} disabled={!adminApiConfigured()} className="w-full">
-              Sign in
+              {mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Email reset link' : 'Reset password'}
               <ArrowRight size={15} aria-hidden="true" />
             </Button>
           </form>
+
+          <div className="mt-5 flex justify-center gap-4 text-xs" style={{ color: 'var(--c-muted)' }}>
+            {mode === 'login' ? <button type="button" onClick={() => { setMode('forgot'); setError(null); setNotice(null) }}>Forgot password?</button> : <button type="button" onClick={() => { setMode('login'); setError(null); setNotice(null) }}><ArrowLeft size={13} className="mr-1 inline" /> Back to sign in</button>}
+          </div>
         </div>
 
         <p className="mt-6 text-center text-xs" style={{ color: 'var(--c-muted)' }}>
