@@ -64,9 +64,6 @@ function validate(form: FormState) {
   }
 
   if (!form.service) errors.service = 'Choose the service you need.'
-  if (form.details.trim().length < 12) {
-    errors.details = 'A sentence or two about the project helps a lot.'
-  }
   return errors
 }
 
@@ -519,15 +516,12 @@ export function EnquiryForm({
           <Field
             id={fieldId('details')}
             label="Project details"
-            required
             error={errors.details}
           >
             <textarea
               id={fieldId('details')}
               name="details"
               className="field-input"
-              required
-              aria-required="true"
               rows={compact ? 3 : 4}
               value={form.details}
               onChange={(e) => set('details')(e.target.value)}
