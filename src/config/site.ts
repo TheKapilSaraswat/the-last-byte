@@ -99,7 +99,7 @@ export const siteConfig = {
 
   /** Social profiles — only rendered in the UI when a real URL is provided. */
   social: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/thelastbyte.in',
     linkedin: '',
   },
 
